@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0040",
+        "E0041",
+        "E0042",
+        "E0043",
+        "E0044"
+      ],
+      "event_ids": [
+        13,
+        1,
+        1,
+        1,
+        1
+      ],
+      "title": "Multiple Suspicious PowerShell Commands and Processes",
+      "observation": "The events show multiple PowerShell commands with hidden and elevated execution flags, as well as suspicious process creation.",
+      "interpretation": "These events indicate the use of PowerShell for potentially malicious activities, including command obfuscation, execution in hidden mode, and elevated process creation.",
+      "significance": "The combination of these events suggests a sophisticated attacker attempting to evade detection.",
+      "confidence": "high",
+      "alternative_explanation": "The PowerShell commands could be legitimate, but the combination of hidden execution and elevated privileges raises suspicion.",
+      "missing_information": "More context on the PowerShell commands and the specific files involved would be needed to confirm the nature of the commands.",
+      "iocs": [
+        {
+          "type": "account",
+          "value": "SYSTEM"
+        },
+        {
+          "type": "process",
+          "value": "powershell.exe"
+        },
+        {
+          "type": "file_path",
+          "value": "C:\\Windows\\system32\\powershell.exe"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "The batch contains routine activity such as Sysmon events and PowerShell command executions.",
+  "notes_for_next_batch": "Entities to keep in mind include the PowerShell commands and the hidden execution flags, as well as the system processes and services involved."
+}

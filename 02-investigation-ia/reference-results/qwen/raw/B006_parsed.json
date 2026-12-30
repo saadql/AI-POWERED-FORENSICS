@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0055",
+        "E0056",
+        "E0057"
+      ],
+      "event_ids": [
+        13,
+        13,
+        13
+      ],
+      "title": "Local Administrator Account Addition",
+      "observation": "FACT: The system created and added the account 'sqlsvc' to the Local Administrators group.",
+      "interpretation": "This sequence of events indicates that a local administrator account was added to the system, which could be a sign of unauthorized access or privilege escalation.",
+      "significance": "This could indicate a compromise where an attacker has gained local administrator privileges.",
+      "confidence": "medium",
+      "alternative_explanation": "The system may have automatically added the account 'sqlsvc' to the Local Administrators group for a legitimate reason, such as a service requiring administrative rights.",
+      "missing_information": "More context is needed to determine if this is a legitimate addition or a potential security issue.",
+      "iocs": [
+        {
+          "type": "account",
+          "value": "sqlsvc"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "The batch contains routine local account creation and deletion events, as well as the addition of a local administrator account.",
+  "notes_for_next_batch": "Consider the significance of the Local Administrator account addition and review the system for any other suspicious activities."
+}

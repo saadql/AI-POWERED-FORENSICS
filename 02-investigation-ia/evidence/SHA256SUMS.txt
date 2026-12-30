@@ -1,0 +1,2 @@
+A27CC9429DACB28D18C59281C690F0C3BFEAAC72D7E9821F86182657C8B4B31D  C:\Users\qandi\OneDrive\Documents\wmi-lab\02-investigation-ia\evidence\ai_input_manifest.csv
+5D852EFEEBF535BDEFA5B8D53F6FCEED36B898C0C7EC014A136CD5DFCF024049  C:\Users\qandi\OneDrive\Documents\wmi-lab\02-investigation-ia\evidence\raw_events.csv

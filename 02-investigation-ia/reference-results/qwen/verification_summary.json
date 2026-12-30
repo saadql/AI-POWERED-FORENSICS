@@ -1,0 +1,122 @@
+{
+  "model": "qwen2.5:3b",
+  "manifest_events": 64,
+  "unique_manifest_refs": 64,
+  "ai_findings": 10,
+  "passed": 7,
+  "failed": 3,
+  "verification_scope": "Reference resolution and event metadata consistency. This does not validate the forensic interpretation.",
+  "ioc_scope": "IOC values are checked only against text fields available in the input manifest; this is not proof of maliciousness.",
+  "results": [
+    {
+      "finding_id": "F001",
+      "batch_id": "B001",
+      "refs": "E0001;E0002;E0003",
+      "ref_count": 3,
+      "resolved_ref_count": 3,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F002",
+      "batch_id": "B002",
+      "refs": "E0004",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F003",
+      "batch_id": "B003",
+      "refs": "E0016;E0017;E0018",
+      "ref_count": 3,
+      "resolved_ref_count": 3,
+      "status": "FAIL",
+      "ioc_status": "some_values_not_found",
+      "problems": "cited_event_ids_mismatch:E0016:AI='1',manifest='12'",
+      "warnings": "ioc_values_not_found:IEWIN7\root,IEWIN7\temp,IEWIN7\test,IEWIN7\tempuser,IEWIN7\testuser,IEWIN7\tempuser1,IEWIN7\testuser1,IEWIN7\tempuser2,IEWIN7\testuser2,IEWIN7\tempuser3,IEWIN7\testuser3,IEWIN7\tempuser4,IEWIN7\testuser4,IEWIN7\tempuser5,IEWIN7\testuser5,IEWIN7\tempuser6,IEWIN7\testuser6,IEWIN7\tempuser7,IEWIN7\testuser7,IEWIN7\tempuser8,IEWIN7\testuser8,IEWIN7\tempuser9,IEWIN7\testuser9,IEWIN7\tempuser10,IEWIN7\testuser10"
+    },
+    {
+      "finding_id": "F004",
+      "batch_id": "B004",
+      "refs": "E0026;E0028;E0030;E0032;E0034",
+      "ref_count": 5,
+      "resolved_ref_count": 5,
+      "status": "FAIL",
+      "ioc_status": "some_values_not_found",
+      "problems": "cited_event_ids_mismatch:E0028:AI='7',manifest='1' | cited_event_ids_mismatch:E0034:AI='7',manifest='10'",
+      "warnings": "ioc_values_not_found:IEWIN7\root,IEWIN7\root,IEWIN7\root,IEWIN7\root,IEWIN7\root"
+    },
+    {
+      "finding_id": "F005",
+      "batch_id": "B004",
+      "refs": "E0027",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F006",
+      "batch_id": "B004",
+      "refs": "E0036",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "PASS",
+      "ioc_status": "some_values_not_found",
+      "problems": "",
+      "warnings": "ioc_values_not_found:C:\\Users\\IEUser\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\HTools (vboxsrv) (D).lnk"
+    },
+    {
+      "finding_id": "F007",
+      "batch_id": "B005.1",
+      "refs": "E0041;E0042",
+      "ref_count": 2,
+      "resolved_ref_count": 2,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F008",
+      "batch_id": "B005.2.1",
+      "refs": "E0040;E0041;E0042;E0043;E0044",
+      "ref_count": 5,
+      "resolved_ref_count": 5,
+      "status": "FAIL",
+      "ioc_status": "some_values_not_found",
+      "problems": "cited_event_ids_mismatch:E0044:AI='1',manifest='10'",
+      "warnings": "ioc_values_not_found:C:\\Windows\\system32\\powershell.exe"
+    },
+    {
+      "finding_id": "F009",
+      "batch_id": "B005.2.2",
+      "refs": "E0043;E0045;E0047",
+      "ref_count": 3,
+      "resolved_ref_count": 3,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F010",
+      "batch_id": "B006",
+      "refs": "E0055;E0056;E0057",
+      "ref_count": 3,
+      "resolved_ref_count": 3,
+      "status": "PASS",
+      "ioc_status": "some_values_not_found",
+      "problems": "",
+      "warnings": "ioc_values_not_found:sqlsvc"
+    }
+  ]
+}

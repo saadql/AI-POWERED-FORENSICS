@@ -1,0 +1,19 @@
+﻿finding_id,batch_id,refs,ref_count,resolved_ref_count,status,ioc_status,problems,warnings
+F001,B001,E0001,1,1,PASS,some_values_not_found,,ioc_values_not_found:spoolsv
+F002,B001,E0003,1,1,PASS,values_found_in_manifest_text,,
+F003,B002,E0004,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7044',manifest='10'",
+F004,B003,E0017,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7045',manifest='1'",
+F005,B003,E0018,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7043',manifest='1'",
+F006,B003,E0019,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7048',manifest='1'",
+F007,B003,E0020,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7042',manifest='11'",
+F008,B003,E0021,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7041',manifest='3'",
+F009,B003,E0022,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7040',manifest='7'",
+F010,B003,E0023,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7039',manifest='7'",
+F011,B003,E0024,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7038',manifest='7'",
+F012,B004,E0026;E0034;E0031;E0030;E0025,5,5,PASS,some_values_not_found,,cited_event_ids_count_differs_from_refs | ioc_values_not_found:cryptdll.dll
+F013,B004,E0028;E0032;E0035;E0036;E0037,5,5,PASS,some_values_not_found,,cited_event_ids_count_differs_from_refs | ioc_values_not_found:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI
+F014,B005,E0038;E0041;E0042;E0043;E0044;E0046;E0047,7,7,PASS,values_found_in_manifest_text,,cited_event_ids_count_differs_from_refs
+F015,B005,E0039;E0046,2,2,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7045',manifest='13'",
+F016,B005,E0045,1,1,FAIL,values_found_in_manifest_text,"cited_event_ids_mismatch:AI='7045',manifest='3'",
+F017,B006,E0048;E0050;E0053;E0054;E0055;E0056;E0057;E0058;E0059;E0060;E0061;E0062;E0063;E0064,14,14,PASS,values_found_in_manifest_text,,
+F018,B006,E0055;E0056;E0057,3,3,PASS,values_found_in_manifest_text,,

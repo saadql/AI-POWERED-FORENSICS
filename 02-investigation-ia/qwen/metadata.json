@@ -1,0 +1,15 @@
+﻿{
+    "model":  "qwen2.5:3b",
+    "start_time":  "2026-12-30T16:07:02.5292613+01:00",
+    "end_time":  "2026-12-30T16:10:01.5872309+01:00",
+    "duration_seconds":  179.06,
+    "evidence_file":  "C:\\Users\\qandi\\OneDrive\\Documents\\wmi-lab\\02-investigation-ia\\evidence\\ai_input_manifest.csv",
+    "evidence_sha256":  "A27CC9429DACB28D18C59281C690F0C3BFEAAC72D7E9821F86182657C8B4B31D",
+    "prompt_sha256":  "5ACE543E728A5DB48A3D3A76E4FD57631B4D665E9CD39F102C41FFD4086DF592",
+    "temperature":  0,
+    "seed":  42,
+    "context_requested":  8192,
+    "prompt_tokens":  4098,
+    "generated_tokens":  810,
+    "generation_duration_ns":  178340244000
+}

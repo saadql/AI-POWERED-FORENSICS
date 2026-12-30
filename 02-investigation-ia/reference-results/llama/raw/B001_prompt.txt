@@ -1,0 +1,10 @@
+SOURCE UNIT: LM_Remote_Service02_7045.evtx  (computer: WIN-77LTAPHIQ1R.example.corp)
+Batch 1 of 1 for this unit. Events to analyse: E0001 .. E0003 (3 events).
+Notes you wrote after the previous batch of this unit: none (first batch of this unit)
+
+EVENTS:
+[E0001] 2019-03-03 09:20:28Z | WIN-77LTAPHIQ1R.example.corp | Sys EID 7045 | record 4480 | detections: [high] Suspicious Service Path; [info] Svc Installed | Svc: spoolfool ¦ Path: cmd.exe ¦ Acct: LocalSystem ¦ StartType: auto start | extra: AccountName: LocalSystem ¦ ServiceType: user mode service ¦ StartType: auto start
+[E0002] 2019-03-03 09:24:24Z | WIN-77LTAPHIQ1R.example.corp | Sys EID 7045 | record 4482 | detections: [high] Suspicious Service Path; [info] Svc Installed | Svc: spoolsv ¦ Path: cmd.exe ¦ Acct: LocalSystem ¦ StartType: auto start | extra: AccountName: LocalSystem ¦ ServiceType: user mode service ¦ StartType: auto start
+[E0003] 2019-03-19 00:41:29Z | WIN-77LTAPHIQ1R.example.corp | Sys EID 7045 | record 6045 | detections: [info] Svc Installed | Svc: remotesvc ¦ Path: calc.exe ¦ Acct: LocalSystem ¦ StartType: auto start | extra: ServiceType: user mode service
+
+Return the JSON object now.

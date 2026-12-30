@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0043",
+        "E0045",
+        "E0047"
+      ],
+      "event_ids": [
+        1,
+        3,
+        3
+      ],
+      "title": "PowerShell Command Line Obfuscation and Network Activity",
+      "observation": "FACT: E0043 shows PowerShell command obfuscation, E0045 and E0047 show network activity initiated by the SYSTEM user.",
+      "interpretation": "The PowerShell command obfuscation and the network activity could be indicative of a Meterpreter session or other malicious activity, as SYSTEM user processes are often associated with such activities.",
+      "significance": "The SYSTEM user process creation and network activity could be part of a Meterpreter session or other malicious activity, warranting further investigation.",
+      "confidence": "high",
+      "alternative_explanation": "The SYSTEM user process creation and network activity could also be part of legitimate operations, such as system maintenance or security updates.",
+      "missing_information": "More context on the PowerShell command and the network activity would be needed to confirm the nature of the activity.",
+      "iocs": [
+        {
+          "type": "account",
+          "value": "NT AUTHORITY\\SYSTEM"
+        },
+        {
+          "type": "process",
+          "value": "powershell.exe"
+        },
+        {
+          "type": "ip",
+          "value": "10.0.2.18"
+        },
+        {
+          "type": "ip",
+          "value": "10.0.2.19"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "The batch includes routine events such as system processes and network connections, which do not indicate any unusual behavior.",
+  "notes_for_next_batch": "Entities to keep in mind include the PowerShell commands, the hidden execution flags, and the system processes and services involved."
+}

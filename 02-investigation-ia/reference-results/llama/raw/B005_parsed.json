@@ -1,0 +1,84 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0038",
+        "E0041",
+        "E0042",
+        "E0043",
+        "E0044",
+        "E0046",
+        "E0047"
+      ],
+      "event_ids": [
+        7045
+      ],
+      "title": "Suspicious PowerShell Activity",
+      "observation": "Multiple events show suspicious PowerShell activity, including base64 encoded commands, potential PowerShell command line obfuscation, and elevated system shell spawns.",
+      "interpretation": "These events suggest that an attacker may be using PowerShell to execute malicious commands on the system. The base64 encoded commands and potential PowerShell command line obfuscation indicate that the attacker may be trying to hide the true nature of the commands being executed.",
+      "significance": "This activity could be indicative of a potential attack on the system.",
+      "confidence": "high",
+      "alternative_explanation": "This activity could be a legitimate PowerShell script being executed by a system administrator.",
+      "missing_information": "More information about the PowerShell commands being executed would be needed to confirm the nature of this activity.",
+      "iocs": [
+        {
+          "type": "process",
+          "value": "powershell.exe"
+        },
+        {
+          "type": "registry_key",
+          "value": "HKLM\\System\\CurrentControlSet\\services\\hello\\Start"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0039",
+        "E0046"
+      ],
+      "event_ids": [
+        7045
+      ],
+      "title": "Registry Key Modifications",
+      "observation": "Events E0039 and E0046 show modifications to the registry key HKLM\\System\\CurrentControlSet\\services\\hello\\Start.",
+      "interpretation": "These events suggest that an attacker may be modifying the registry key to enable or disable a service.",
+      "significance": "This activity could be indicative of a potential attack on the system.",
+      "confidence": "medium",
+      "alternative_explanation": "This activity could be a legitimate modification by a system administrator.",
+      "missing_information": "More information about the service being modified would be needed to confirm the nature of this activity.",
+      "iocs": [
+        {
+          "type": "registry_key",
+          "value": "HKLM\\System\\CurrentControlSet\\services\\hello\\Start"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0045"
+      ],
+      "event_ids": [
+        7045
+      ],
+      "title": "Network Connection",
+      "observation": "Event E0045 shows a network connection to IP address 10.0.2.19 on port 33801.",
+      "interpretation": "This event suggests that the system is making a connection to another system on the network.",
+      "significance": "This activity could be indicative of a potential attack on the system.",
+      "confidence": "low",
+      "alternative_explanation": "This activity could be a legitimate network connection by a system administrator.",
+      "missing_information": "More information about the connection would be needed to confirm the nature of this activity.",
+      "iocs": [
+        {
+          "type": "ip",
+          "value": "10.0.2.19"
+        },
+        {
+          "type": "port",
+          "value": "33801"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "The system is booting up and initializing its services.",
+  "notes_for_next_batch": "Continue to monitor the system for any further suspicious activity, and investigate the purpose of the registry key modifications and network connections."
+}

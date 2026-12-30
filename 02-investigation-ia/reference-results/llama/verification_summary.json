@@ -1,0 +1,210 @@
+{
+  "model": "llama3.2:3b",
+  "manifest_events": 64,
+  "unique_manifest_refs": 64,
+  "ai_findings": 18,
+  "passed": 7,
+  "failed": 11,
+  "verification_scope": "Reference resolution and event metadata consistency. This does not validate the forensic interpretation.",
+  "ioc_scope": "IOC values are checked only against text fields available in the input manifest; this is not proof of maliciousness.",
+  "results": [
+    {
+      "finding_id": "F001",
+      "batch_id": "B001",
+      "refs": "E0001",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "PASS",
+      "ioc_status": "some_values_not_found",
+      "problems": "",
+      "warnings": "ioc_values_not_found:spoolsv"
+    },
+    {
+      "finding_id": "F002",
+      "batch_id": "B001",
+      "refs": "E0003",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F003",
+      "batch_id": "B002",
+      "refs": "E0004",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7044',manifest='10'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F004",
+      "batch_id": "B003",
+      "refs": "E0017",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7045',manifest='1'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F005",
+      "batch_id": "B003",
+      "refs": "E0018",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7043',manifest='1'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F006",
+      "batch_id": "B003",
+      "refs": "E0019",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7048',manifest='1'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F007",
+      "batch_id": "B003",
+      "refs": "E0020",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7042',manifest='11'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F008",
+      "batch_id": "B003",
+      "refs": "E0021",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7041',manifest='3'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F009",
+      "batch_id": "B003",
+      "refs": "E0022",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7040',manifest='7'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F010",
+      "batch_id": "B003",
+      "refs": "E0023",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7039',manifest='7'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F011",
+      "batch_id": "B003",
+      "refs": "E0024",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7038',manifest='7'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F012",
+      "batch_id": "B004",
+      "refs": "E0026;E0034;E0031;E0030;E0025",
+      "ref_count": 5,
+      "resolved_ref_count": 5,
+      "status": "PASS",
+      "ioc_status": "some_values_not_found",
+      "problems": "",
+      "warnings": "cited_event_ids_count_differs_from_refs | ioc_values_not_found:cryptdll.dll"
+    },
+    {
+      "finding_id": "F013",
+      "batch_id": "B004",
+      "refs": "E0028;E0032;E0035;E0036;E0037",
+      "ref_count": 5,
+      "resolved_ref_count": 5,
+      "status": "PASS",
+      "ioc_status": "some_values_not_found",
+      "problems": "",
+      "warnings": "cited_event_ids_count_differs_from_refs | ioc_values_not_found:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI"
+    },
+    {
+      "finding_id": "F014",
+      "batch_id": "B005",
+      "refs": "E0038;E0041;E0042;E0043;E0044;E0046;E0047",
+      "ref_count": 7,
+      "resolved_ref_count": 7,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": "cited_event_ids_count_differs_from_refs"
+    },
+    {
+      "finding_id": "F015",
+      "batch_id": "B005",
+      "refs": "E0039;E0046",
+      "ref_count": 2,
+      "resolved_ref_count": 2,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7045',manifest='13'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F016",
+      "batch_id": "B005",
+      "refs": "E0045",
+      "ref_count": 1,
+      "resolved_ref_count": 1,
+      "status": "FAIL",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "cited_event_ids_mismatch:AI='7045',manifest='3'",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F017",
+      "batch_id": "B006",
+      "refs": "E0048;E0050;E0053;E0054;E0055;E0056;E0057;E0058;E0059;E0060;E0061;E0062;E0063;E0064",
+      "ref_count": 14,
+      "resolved_ref_count": 14,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    },
+    {
+      "finding_id": "F018",
+      "batch_id": "B006",
+      "refs": "E0055;E0056;E0057",
+      "ref_count": 3,
+      "resolved_ref_count": 3,
+      "status": "PASS",
+      "ioc_status": "values_found_in_manifest_text",
+      "problems": "",
+      "warnings": ""
+    }
+  ]
+}

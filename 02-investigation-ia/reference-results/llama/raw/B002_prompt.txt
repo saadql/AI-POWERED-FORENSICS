@@ -1,0 +1,8 @@
+SOURCE UNIT: sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx  (computer: PC04.example.corp)
+Batch 1 of 1 for this unit. Events to analyse: E0004 .. E0004 (1 events).
+Notes you wrote after the previous batch of this unit: none (first batch of this unit)
+
+EVENTS:
+[E0004] 2019-03-17 19:37:11Z | PC04.example.corp | Sysmon EID 10 | record 4807 | detections: [high] HackTool - Generic Process Access; [med] Uncommon GrantedAccess Flags On LSASS; [low] Proc Access | SrcProc: C:\Users\IEUser\Desktop\mimikatz_trunk\Win32\mimikatz.exe ¦ TgtProc: C:\Windows\system32\lsass.exe ¦ SrcUser: n/a ¦ TgtUser: n/a ¦ Access: 0x1010 ¦ SrcPID: 3588 ¦ SrcPGUID: {365ABB72-A1E3-5C8E-0000-0010CEF72200} ¦ TgtPID: 476 ¦ TgtPGUID: {3~ | extra: CallTrace: C:\Windows\SYSTEM32\ntdll.dll+4595c|C:\Windows\system32\KERNELBASE.dll+8185|C:\Users\IEUser\Desktop\mimikatz_trun~
+
+Return the JSON object now.

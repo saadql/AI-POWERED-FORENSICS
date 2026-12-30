@@ -1,0 +1,174 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0017"
+      ],
+      "event_ids": [
+        7045
+      ],
+      "title": "Potential PowerShell Execution",
+      "observation": "Sysmon detected a PowerShell process with elevated privileges.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using PowerShell for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using PowerShell for a legitimate purpose, such as scripting or automation.",
+      "missing_information": "More information about the PowerShell process, such as its command line arguments or output, would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "process",
+          "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0018"
+      ],
+      "event_ids": [
+        7043
+      ],
+      "title": "Potential Local Accounts Discovery",
+      "observation": "Sysmon detected a process that could be used to discover local accounts.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the process for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the process for a legitimate purpose, such as managing local accounts or groups.",
+      "missing_information": "More information about the process and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "process",
+          "value": "C:\\Windows\\System32\\whoami.exe"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0019"
+      ],
+      "event_ids": [
+        7048
+      ],
+      "title": "Potential Bypass of User Account Control",
+      "observation": "Sysmon detected a process that could be used to bypass User Account Control.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the process for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the process for a legitimate purpose, such as managing system settings or configuration.",
+      "missing_information": "More information about the process and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "process",
+          "value": "C:\\Windows\\System32\\mmc.exe"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0020"
+      ],
+      "event_ids": [
+        7042
+      ],
+      "title": "Scheduled Task Creation",
+      "observation": "Sysmon detected a scheduled task that could be used to create a file.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the task for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the task for a legitimate purpose, such as scheduling a task to run at a specific time.",
+      "missing_information": "More information about the task and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "scheduled task",
+          "value": "C:\\Windows\\System32\\Tasks\\Microsoft\\Windows Defender\\MP Scheduled Scan"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0021"
+      ],
+      "event_ids": [
+        7041
+      ],
+      "title": "Network Connection",
+      "observation": "Sysmon detected a network connection that could be used to communicate with a remote system.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the connection for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the connection for a legitimate purpose, such as communicating with a remote system for work or personal reasons.",
+      "missing_information": "More information about the connection and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "network connection",
+          "value": "fe80:0:0:0:80ac:4126:fa58:1b81"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0022"
+      ],
+      "event_ids": [
+        7040
+      ],
+      "title": "DLL Loading",
+      "observation": "Sysmon detected a DLL loading event that could be used to access sensitive data.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the DLL for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the DLL for a legitimate purpose, such as accessing system resources or configuration.",
+      "missing_information": "More information about the DLL and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "DLL",
+          "value": "C:\\Windows\\System32\\cryptdll.dll"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0023"
+      ],
+      "event_ids": [
+        7039
+      ],
+      "title": "DLL Loading",
+      "observation": "Sysmon detected a DLL loading event that could be used to access sensitive data.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the DLL for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the DLL for a legitimate purpose, such as accessing system resources or configuration.",
+      "missing_information": "More information about the DLL and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "DLL",
+          "value": "C:\\Windows\\System32\\samlib.dll"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0024"
+      ],
+      "event_ids": [
+        7038
+      ],
+      "title": "DLL Loading",
+      "observation": "Sysmon detected a DLL loading event that could be used to access sensitive data.",
+      "interpretation": "This could be a sign of a potential attack, but it's also possible that the user is using the DLL for a legitimate purpose.",
+      "significance": "This finding could indicate a potential security issue, but more information is needed to confirm.",
+      "confidence": "low",
+      "alternative_explanation": "The user may be using the DLL for a legitimate purpose, such as accessing system resources or configuration.",
+      "missing_information": "More information about the DLL and its command line arguments would be needed to confirm the interpretation.",
+      "iocs": [
+        {
+          "type": "DLL",
+          "value": "C:\\Windows\\System32\\hid.dll"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "Sysmon is running and logging system events.",
+  "notes_for_next_batch": "Continue analyzing the events to see if any other potential security issues are detected. Also, review the system configuration and user accounts to ensure they are not being used for malicious purposes."
+}

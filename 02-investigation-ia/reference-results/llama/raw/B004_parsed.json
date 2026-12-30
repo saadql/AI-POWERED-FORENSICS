@@ -1,0 +1,76 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0026",
+        "E0034",
+        "E0031",
+        "E0030",
+        "E0025"
+      ],
+      "event_ids": [
+        7045
+      ],
+      "title": "Potential Credential Dumping via PowerShell",
+      "observation": "Multiple events show the loading of DLLs related to credential dumping, including cryptdll.dll, samlib.dll, hid.dll, and WinSCard.dll, all loaded by powershell.exe.",
+      "interpretation": "These events suggest that an attacker may be attempting to dump credentials using PowerShell.",
+      "significance": "This could be a sign of a potential security issue, as credential dumping can be used to gain unauthorized access to systems.",
+      "confidence": "medium",
+      "alternative_explanation": "It is possible that these DLLs are being loaded for legitimate purposes, such as debugging or testing.",
+      "missing_information": "More information about the context and purpose of these DLLs would be needed to confirm or deny this interpretation.",
+      "iocs": [
+        {
+          "type": "process",
+          "value": "powershell.exe"
+        },
+        {
+          "type": "dll",
+          "value": "cryptdll.dll"
+        },
+        {
+          "type": "dll",
+          "value": "samlib.dll"
+        },
+        {
+          "type": "dll",
+          "value": "hid.dll"
+        },
+        {
+          "type": "dll",
+          "value": "WinSCard.dll"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0028",
+        "E0032",
+        "E0035",
+        "E0036",
+        "E0037"
+      ],
+      "event_ids": [
+        7045
+      ],
+      "title": "Potential System Owner/User Discovery",
+      "observation": "Multiple events show the creation of files and registry keys related to system owner/user discovery, including a file created in the Recent folder and a registry key created in the HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI.",
+      "interpretation": "These events suggest that an attacker may be attempting to discover information about the system owner/user, such as their username or group membership.",
+      "significance": "This could be a sign of a potential security issue, as system owner/user discovery can be used to gain unauthorized access to systems.",
+      "confidence": "medium",
+      "alternative_explanation": "It is possible that these files and registry keys are being created for legitimate purposes, such as user account management or system configuration.",
+      "missing_information": "More information about the context and purpose of these files and registry keys would be needed to confirm or deny this interpretation.",
+      "iocs": [
+        {
+          "type": "file",
+          "value": "C:\\Users\\IEUser\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\sysmon.evtx.lnk"
+        },
+        {
+          "type": "registry key",
+          "value": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "The system was in a normal state, with no unusual activity reported.",
+  "notes_for_next_batch": "Continue to monitor the system for any further suspicious activity, and review the system configuration and user accounts to ensure they are not being used for malicious purposes."
+}

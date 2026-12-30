@@ -1,0 +1,97 @@
+{
+  "findings": [
+    {
+      "refs": [
+        "E0026",
+        "E0028",
+        "E0030",
+        "E0032",
+        "E0034"
+      ],
+      "event_ids": [
+        10,
+        7,
+        7,
+        7,
+        7
+      ],
+      "title": "Credential Dumping Attempts and Local Account Discovery",
+      "observation": "The events show PowerShell processes loading credential-related DLLs and attempting to access lsass.exe, along with local account discovery via whoami.exe.",
+      "interpretation": "These events suggest that an attacker is attempting to dump credentials and discover local accounts, which could indicate a credential stuffing or privilege escalation attempt.",
+      "significance": "The combination of credential-related DLL loading and PowerShell access to lsass.exe is a strong indicator of a credential dumping attack.",
+      "confidence": "high",
+      "alternative_explanation": "The events could also be indicative of legitimate activities such as security audits or testing.",
+      "missing_information": "More context is needed to determine if these activities are part of a coordinated attack or a single incident.",
+      "iocs": [
+        {
+          "type": "account",
+          "value": "IEWIN7\root"
+        },
+        {
+          "type": "account",
+          "value": "IEWIN7\root"
+        },
+        {
+          "type": "account",
+          "value": "IEWIN7\root"
+        },
+        {
+          "type": "account",
+          "value": "IEWIN7\root"
+        },
+        {
+          "type": "account",
+          "value": "IEWIN7\root"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0027"
+      ],
+      "event_ids": [
+        7
+      ],
+      "title": "Credential Vault Client Library Loaded",
+      "observation": "A credential vault client library DLL is loaded by a PowerShell process.",
+      "interpretation": "This suggests the presence of a credential vault client library, which could be used for credential storage or exfiltration.",
+      "significance": "The presence of a credential vault client library is a potential indicator of a compromise.",
+      "confidence": "medium",
+      "alternative_explanation": "The library could also be part of a legitimate security tool or application.",
+      "missing_information": "More context is needed to determine if this library is part of a known threat or if it is a legitimate tool.",
+      "iocs": [
+        {
+          "type": "file_path",
+          "value": "C:\\Windows\\System32\\vaultcli.dll"
+        }
+      ]
+    },
+    {
+      "refs": [
+        "E0036"
+      ],
+      "event_ids": [
+        11
+      ],
+      "title": "Recent File Created",
+      "observation": "Two recent files are created in the user's roaming profile directory.",
+      "interpretation": "The creation of these files could be part of a tactic to cover tracks or to exfiltrate data.",
+      "significance": "The creation of recent files in the user's profile directory is a potential indicator of a compromise.",
+      "confidence": "medium",
+      "alternative_explanation": "The files could also be part of legitimate activities such as user profile management or backups.",
+      "missing_information": "More context is needed to determine if these files are part of a coordinated attack or a single incident.",
+      "iocs": [
+        {
+          "type": "file_path",
+          "value": "C:\\Users\\IEUser\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\sysmon.evtx.lnk"
+        },
+        {
+          "type": "file_path",
+          "value": "C:\\Users\\IEUser\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\HTools (vboxsrv) (D).lnk"
+        }
+      ]
+    }
+  ],
+  "routine_activity": "The batch includes routine events such as DLL loading and file creation, which do not indicate any unusual behavior.",
+  "notes_for_next_batch": "Entities to keep in mind include the PowerShell and local accounts discovered, as well as the Sysmon configuration changes and scheduled tasks."
+}

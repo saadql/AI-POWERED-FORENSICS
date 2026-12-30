@@ -1,0 +1,11 @@
+﻿finding_id,batch_id,refs,ref_count,resolved_ref_count,status,ioc_status,problems,warnings
+F001,B001,E0001;E0002;E0003,3,3,PASS,values_found_in_manifest_text,,
+F002,B002,E0004,1,1,PASS,values_found_in_manifest_text,,
+F003,B003,E0016;E0017;E0018,3,3,FAIL,some_values_not_found,"cited_event_ids_mismatch:E0016:AI='1',manifest='12'","ioc_values_not_found:IEWIN7oot,IEWIN7	emp,IEWIN7	est,IEWIN7	empuser,IEWIN7	estuser,IEWIN7	empuser1,IEWIN7	estuser1,IEWIN7	empuser2,IEWIN7	estuser2,IEWIN7	empuser3,IEWIN7	estuser3,IEWIN7	empuser4,IEWIN7	estuser4,IEWIN7	empuser5,IEWIN7	estuser5,IEWIN7	empuser6,IEWIN7	estuser6,IEWIN7	empuser7,IEWIN7	estuser7,IEWIN7	empuser8,IEWIN7	estuser8,IEWIN7	empuser9,IEWIN7	estuser9,IEWIN7	empuser10,IEWIN7	estuser10"
+F004,B004,E0026;E0028;E0030;E0032;E0034,5,5,FAIL,some_values_not_found,"cited_event_ids_mismatch:E0028:AI='7',manifest='1' | cited_event_ids_mismatch:E0034:AI='7',manifest='10'","ioc_values_not_found:IEWIN7oot,IEWIN7oot,IEWIN7oot,IEWIN7oot,IEWIN7oot"
+F005,B004,E0027,1,1,PASS,values_found_in_manifest_text,,
+F006,B004,E0036,1,1,PASS,some_values_not_found,,ioc_values_not_found:C:\Users\IEUser\AppData\Roaming\Microsoft\Windows\Recent\HTools (vboxsrv) (D).lnk
+F007,B005.1,E0041;E0042,2,2,PASS,values_found_in_manifest_text,,
+F008,B005.2.1,E0040;E0041;E0042;E0043;E0044,5,5,FAIL,some_values_not_found,"cited_event_ids_mismatch:E0044:AI='1',manifest='10'",ioc_values_not_found:C:\Windows\system32\powershell.exe
+F009,B005.2.2,E0043;E0045;E0047,3,3,PASS,values_found_in_manifest_text,,
+F010,B006,E0055;E0056;E0057,3,3,PASS,some_values_not_found,,ioc_values_not_found:sqlsvc

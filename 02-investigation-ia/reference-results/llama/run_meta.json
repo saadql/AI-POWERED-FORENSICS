@@ -1,0 +1,33 @@
+{
+  "run_id": "20261221-000601",
+  "model": "llama3.2:3b",
+  "ollama_version": "0.40.25",
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 8192,
+  "final_ctx": 12288,
+  "batch_size": 20,
+  "overlap": 3,
+  "max_field_chars": 250,
+  "prompt_sha256": {
+    "batch": "5278deb27fb47a231dfc0fa1130070dc71c382307a049dc866cb6b8b3d8dcc4b",
+    "final": "00cee73041192ea2ddc84ded5216a50b57af568d1b990e4e564bcfd6f5110569"
+  },
+  "final_status": "ok",
+  "seconds": 1778,
+  "finished_utc": "2026-12-20T23:35:43+00:00",
+  "coverage": {
+    "manifest_events": 64,
+    "units_total": 5,
+    "events_sent": 64,
+    "events_analysed": 64,
+    "batches_total": 6,
+    "batches_ok": 6,
+    "batches_failed": 0,
+    "events_truncated": 40,
+    "partial": false,
+    "partial_reason": "",
+    "not_analysed_count": 0,
+    "not_analysed_refs": ""
+  }
+}
