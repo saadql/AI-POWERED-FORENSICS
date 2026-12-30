@@ -38,7 +38,7 @@ jobs:
         run: npm run build
 
       - name: Prepare website
-        run: |
+        run: cp index.html public/index.html
           mkdir -p public/01-simulation-attaque
           mkdir -p public/03-investigation-humaine
 

@@ -1,36 +1,297 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-Powered Forensics</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Étude comparative entre l'investigation numérique humaine et l'analyse forensique assistée par intelligence artificielle.">
+<title>AI-Powered Forensics | Investigation numérique</title>
+
 <style>
+:root {
+  --bg: #0b1220;
+  --panel: #111d30;
+  --panel2: #16243a;
+  --blue: #60a5fa;
+  --cyan: #22d3ee;
+  --text: #edf4ff;
+  --muted: #9aabc2;
+  --border: #263852;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: #0b1120;
-  color: white;
-  font-family: Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 90%); margin: auto; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,18,32,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 20px;
+}
+.logo { font-weight: 800; letter-spacing: 1px; }
+.logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 24px; font-size: 13px; color: var(--muted); }
+.nav-links a:hover { color: var(--blue); }
+
+.hero { padding: 100px 0 80px; }
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(36px, 6vw, 66px);
+  line-height: 1.12;
   max-width: 850px;
-  margin: 80px auto;
-  padding: 20px;
-}
-h1 { color: #60a5fa; }
-a {
-  display: block;
-  color: white;
-  background: #172554;
-  padding: 22px;
   margin: 20px 0;
-  border-radius: 10px;
-  text-decoration: none;
+  letter-spacing: -2px;
 }
-a:hover { background: #1e40af; }
-p { color: #b6c2d2; }
+h1 span { color: var(--blue); }
+.hero p { color: var(--muted); max-width: 740px; font-size: 17px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  background: #2563eb;
+}
+.btn.secondary { background: var(--panel2); border: 1px solid var(--border); }
+.btn:hover { filter: brightness(1.2); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
+.tag {
+  border: 1px solid var(--border);
+  color: #a9c9f6;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+section { padding: 65px 0; }
+.section-label { color: var(--cyan); font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+h2 { font-size: 30px; margin: 8px 0 12px; }
+.section-intro { color: var(--muted); max-width: 720px; margin-bottom: 30px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 12px;
+  transition: .2s;
+}
+.card:hover { border-color: var(--blue); transform: translateY(-3px); }
+.number { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+.card h3 { margin: 10px 0; font-size: 19px; }
+.card p { color: var(--muted); font-size: 14px; }
+.card a { display: inline-block; margin-top: 12px; color: var(--cyan); font-size: 13px; font-weight: 700; }
+
+.stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+.stat { background: var(--panel2); padding: 22px; border-radius: 9px; border: 1px solid var(--border); }
+.stat strong { display: block; color: var(--blue); font-size: 29px; }
+.stat span { color: var(--muted); font-size: 13px; }
+
+.timeline { border-left: 2px solid #31517a; padding-left: 25px; }
+.timeline-item { position: relative; margin: 25px 0; }
+.timeline-item::before {
+  content: ""; position: absolute; left: -32px; top: 8px;
+  width: 11px; height: 11px; background: var(--blue); border-radius: 50%;
+}
+.timeline-item p { color: var(--muted); margin: 3px 0; font-size: 14px; }
+
+footer { border-top: 1px solid var(--border); padding: 30px 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+@media(max-width:700px) {
+  .nav-links { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .hero { padding: 65px 0; }
+}
 </style>
 </head>
+
 <body>
-<h1>AI-POWERED FORENSICS</h1>
-<p>Projet d'investigation numérique : intelligence artificielle et analyse humaine.</p>
-<a href="./01-simulation-attaque/">01 — Simulation de l'attaque WMI</a>
-<a href="./03-investigation-humaine/">03 — Laboratoire d'investigation humaine EVTX</a>
+
+<nav>
+  <div class="container nav-content">
+    <a class="logo" href="#">AI_<span>FORENSICS</span></a>
+    <div class="nav-links">
+      <a href="#projet">Le projet</a>
+      <a href="#methodologie">Méthodologie</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#laboratoires">Laboratoires</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container" id="projet">
+  <div class="eyebrow">CYBERSÉCURITÉ · DIGITAL FORENSICS · INTELLIGENCE ARTIFICIELLE</div>
+
+  <h1>
+    L'investigation numérique à l'ère de l'<span>intelligence artificielle.</span>
+  </h1>
+
+  <p>
+    Une étude expérimentale comparant les capacités d'investigation
+    numérique d'un analyste humain à celles de modèles de langage
+    locaux, dans le cadre d'un scénario simulé d'exécution distante
+    via Windows Management Instrumentation (WMI).
+  </p>
+
+  <div class="actions">
+    <a class="btn" href="#parcours">Explorer le projet →</a>
+    <a class="btn secondary" href="#methodologie">Découvrir la méthodologie</a>
+  </div>
+
+  <div class="tags">
+    <span class="tag">WINDOWS EVENT LOGS</span>
+    <span class="tag">EVTX</span>
+    <span class="tag">OLLAMA</span>
+    <span class="tag">QWEN</span>
+    <span class="tag">LLAMA</span>
+    <span class="tag">WMI</span>
+  </div>
+</header>
+
+<section class="container">
+  <div class="stats">
+    <div class="stat"><strong>03</strong><span>Approches d'investigation</span></div>
+    <div class="stat"><strong>02</strong><span>Modèles d'intelligence artificielle</span></div>
+    <div class="stat"><strong>01</strong><span>Scénario expérimental</span></div>
+  </div>
+</section>
+
+<section class="container" id="methodologie">
+  <div class="section-label">01 / PRÉSENTATION</div>
+  <h2>Objectifs de la recherche</h2>
+  <p class="section-intro">
+    L'objectif est d'étudier dans quelle mesure les modèles de langage
+    locaux peuvent assister une investigation numérique, tout en
+    évaluant leurs limites face à une analyse humaine.
+  </p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="number">OBJECTIF 01</div>
+      <h3>Simulation d'un incident</h3>
+      <p>Reproduire un scénario contrôlé d'exécution distante via WMI et produire des traces numériques exploitables.</p>
+    </article>
+    <article class="card">
+      <div class="number">OBJECTIF 02</div>
+      <h3>Analyse assistée par IA</h3>
+      <p>Soumettre les mêmes éléments de preuve à Qwen et Llama exécutés localement avec Ollama.</p>
+    </article>
+    <article class="card">
+      <div class="number">OBJECTIF 03</div>
+      <h3>Investigation humaine</h3>
+      <p>Analyser les événements Windows, construire une chronologie et formuler des conclusions à partir des preuves.</p>
+    </article>
+    <article class="card">
+      <div class="number">OBJECTIF 04</div>
+      <h3>Évaluation comparative</h3>
+      <p>Comparer les résultats, la pertinence des constats, les erreurs, les limites et la qualité des interprétations.</p>
+    </article>
+  </div>
+</section>
+
+<section class="container" id="parcours">
+  <div class="section-label">02 / PARCOURS EXPÉRIMENTAL</div>
+  <h2>De l'attaque à l'investigation</h2>
+  <p class="section-intro">Suivez les différentes étapes de l'expérience dans leur ordre chronologique.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <strong>01 — Simulation de l'attaque</strong>
+      <p>Exécution du scénario WMI dans un environnement simulé et génération des traces.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>02 — Acquisition et analyse par IA</strong>
+      <p>Récupération du fichier EVTX, préparation des preuves et analyse avec Qwen et Llama.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>03 — Investigation humaine</strong>
+      <p>Examen indépendant des journaux et reconstitution des événements.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>04 — Analyse comparative</strong>
+      <p>Évaluation des trois approches sur la base de critères communs.</p>
+    </div>
+    <div class="timeline-item">
+      <strong>05 — Conclusion</strong>
+      <p>Synthèse des résultats, limites expérimentales et perspectives.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="laboratoires">
+  <div class="section-label">03 / ENVIRONNEMENT EXPÉRIMENTAL</div>
+  <h2>Accéder aux laboratoires</h2>
+  <p class="section-intro">Les environnements interactifs utilisés dans le cadre de cette étude.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="number">LABORATOIRE 01</div>
+      <h3>Simulation de l'attaque WMI</h3>
+      <p>Terminal interactif simulant le scénario d'exécution distante et les étapes de génération des traces.</p>
+      <a href="./01-simulation-attaque/">Ouvrir le laboratoire →</a>
+    </article>
+
+    <article class="card">
+      <div class="number">LABORATOIRE 02</div>
+      <h3>Investigation humaine EVTX</h3>
+      <p>Environnement interactif consacré à l'examen des événements et à l'analyse forensique humaine.</p>
+      <a href="./03-investigation-humaine/">Ouvrir le laboratoire →</a>
+    </article>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-label">04 / DOCUMENTATION</div>
+  <h2>Reproductibilité et transparence</h2>
+  <p class="section-intro">
+    Ce projet vise à rendre accessibles les étapes expérimentales,
+    les commandes utilisées, les prompts soumis aux modèles,
+    les éléments de preuve et les rapports d'analyse.
+  </p>
+  <div class="card">
+    <h3>Une démarche fondée sur les preuves</h3>
+    <p>
+      Les conclusions doivent être distinguées des hypothèses.
+      Les résultats des modèles ne sont pas considérés comme des vérités
+      automatiques : ils sont confrontés aux événements observés et
+      à l'analyse humaine.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <strong>AI-POWERED FORENSICS</strong>
+    <p>Projet académique de recherche expérimentale en cybersécurité et investigation numérique.</p>
+    <p>Environnement simulé · Usage pédagogique · 2026–2027</p>
+  </div>
+</footer>
+
 </body>
 </html>
