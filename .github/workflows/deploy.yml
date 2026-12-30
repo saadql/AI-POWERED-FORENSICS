@@ -1,8 +1,10 @@
-﻿name: Deploy AI Forensics
+﻿
+name: Deploy AI Forensics
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -38,10 +40,14 @@ jobs:
         run: npm run build
 
       - name: Prepare website
-        run: cp index.html public/index.html
+        shell: bash
+        run: |
+          set -e
+
           mkdir -p public/01-simulation-attaque
           mkdir -p public/03-investigation-humaine
 
+          cp index.html public/index.html
           cp -r wmi-lab/dist/. public/01-simulation-attaque/
           cp 03-investigation-humaine/index.html public/03-investigation-humaine/index.html
 
