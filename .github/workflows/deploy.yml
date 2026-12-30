@@ -2,8 +2,7 @@
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -38,10 +37,18 @@ jobs:
         working-directory: wmi-lab
         run: npm run build
 
+      - name: Prepare website
+        run: |
+          mkdir -p public/01-simulation-attaque
+          mkdir -p public/03-investigation-humaine
+
+          cp -r wmi-lab/dist/. public/01-simulation-attaque/
+          cp 03-investigation-humaine/index.html public/03-investigation-humaine/index.html
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: wmi-lab/dist
+          path: public
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4

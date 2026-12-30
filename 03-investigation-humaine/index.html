@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Labo d’enquête EVTX</title>
+<meta name="claude:search" content="Exercice interactif en français : l’étudiant saisit des commandes Linux dans un terminal simulé pour analyser un journal Windows (événements 4624 et 4688). La sortie s’affiche quand la commande est correcte, avec des indices progressifs.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* une colonne : progression, mission, terminal */
+:root{--bg:#f4f6f9;--fg:#16223a;--mut:#56627a;--panel:#fff;--line:#d5dbe6;--acc:#9a4d07;--ok:#17663a;--err:#a32222;--term:#101a2e;--termfg:#e8edf7;--termmut:#93a4c3;--termacc:#ffbd6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1422;--fg:#e8edf7;--mut:#9eabc4;--panel:#151f33;--line:#2b3952;--acc:#ffb454;--ok:#6fd69a;--err:#ff9b93;--term:#060b15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1422;--fg:#e8edf7;--mut:#9eabc4;--panel:#151f33;--line:#2b3952;--acc:#ffb454;--ok:#6fd69a;--err:#ff9b93;--term:#060b15;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-size:28px;margin:0;text-wrap:balance}
+h2{font-size:19px;margin:0}
+p{margin:0}
+.mut{color:var(--mut)}
+code,pre,textarea,.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+code{font-size:.9em;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px 'IBM Plex Sans',system-ui,sans-serif;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:8px 13px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav button{min-width:40px}
+nav button.done{border-color:var(--ok);color:var(--ok)}
+nav button[aria-current="step"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.term{background:var(--term);color:var(--termfg);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.prompt{color:var(--termacc);font-size:13px}
+textarea{width:100%;box-sizing:border-box;background:transparent;color:var(--termfg);border:1px solid var(--termmut);border-radius:4px;padding:10px;font-size:14px;line-height:1.5;resize:vertical}
+pre{margin:0;overflow-x:auto;font-size:13px;line-height:1.6;white-space:pre}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#run{background:var(--termacc);border-color:var(--termacc);color:#101a2e}
+#msg{font-weight:600}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--err)}
+ol{margin:0;padding-left:20px}
+li code{white-space:pre-wrap}
+</style>
+<main>
+<header>
+<h1>Labo d’enquête EVTX</h1>
+<p class="mut">Un journal Windows, huit commandes. Trouvez comment <code>calc.exe</code> a été lancé. Terminal simulé : rien n’est exécuté sur votre machine.</p>
+</header>
+<nav id="nav" aria-label="Étapes"></nav>
+<section class="panel">
+<h2 id="title"></h2>
+<p id="mission"></p>
+<div><button id="hintBtn" type="button">Voir un indice</button></div>
+<ol id="hints"></ol>
+</section>
+<section class="term" aria-label="Terminal">
+<label class="prompt mono" for="cmd" id="prompt"></label>
+<textarea id="cmd" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Tapez votre commande. Entrée : exécuter. Maj+Entrée : nouvelle ligne."></textarea>
+<div class="row"><button id="run" type="button">Exécuter</button></div>
+<pre id="out" aria-live="polite"></pre>
+</section>
+<p id="msg" role="status"></p>
+<p id="note"></p>
+<div class="row"><button id="prev" type="button">Étape précédente</button><button id="next" type="button">Étape suivante</button><button id="reset" type="button">Recommencer</button></div>
+</main>
+<script>
+const F='LM_WMI_4624_4688_TargetHost.evtx';
+function tokens(s){
+  s=s.replace(/\r\n?|[\u000b\u2028\u2029]/g,'\n')
+    .replace(/[\u00a0\u2007\u202f]/g,' ').replace(/[\u200b-\u200d\u2060\ufeff]/g,'')
+    .replace(/[\u2018\u2019\u201a\u2032]/g,"'").replace(/[\u201c\u201d\u201e\u2033]/g,'"')
+    .replace(/(^|\s)[\u2010-\u2015\u2212](?=\w)/g,'$1-')
+    .split('\n').map(l=>l.trim().split('\t')[0]).join('\n')
+    .replace(/^\s*[$❯]\s+/,'').replace(/\\\n/g,' ').trim();
+  const t=[];let cur='',q=null,has=false;
+  for(const c of s){
+    if(q){ if(c===q)q=null; else cur+=c; }
+    else if(c==="'"||c==='"'){q=c;has=true}
+    else if(/\s/.test(c)){ if(cur||has)t.push(cur);cur='';has=false }
+    else cur+=c;
+  }
+  if(q)return null;
+  if(cur||has)t.push(cur);
+  return t;
+}
+const squeeze=p=>p.split(/("(?:[^"\\]|\\.)*")/).map((x,i)=>i%2?x:x.replace(/\s+/g,'')).join('');
+const inHome=(a,rest)=>new RegExp('^(~|\\$HOME|\\$\\{HOME\\}|/home/[^/]+)/'+rest+'$').test(a);
+function jq(t,want,parts){
+  if(t[0]!=='jq')return 'La commande doit commencer par jq.';
+  if(t[1]!=='-r')return 'Ajoutez l’option -r juste après jq pour obtenir du texte brut.';
+  if(t.length<4)return 'Il faut un filtre entre apostrophes, puis le nom du fichier JSON.';
+  if(t.length>4)return 'Il y a trop d’arguments. Le filtre entier doit être entre apostrophes.';
+  if(t[3]!=='events.jsonl')return 'Vérifiez le nom du fichier à lire, à la fin.';
+  const p=squeeze(t[2]);
+  if(p===want)return null;
+  for(const [s,m] of parts) if(!p.includes(s))return m;
+  return 'Presque. Vérifiez l’ordre des champs, les | entre les étapes, les crochets et les parenthèses.';
+}
+const TIME='.TimeCreated["#attributes"].SystemTime';
+const JOIN=['join(" | ")','Terminez par join(" | ") pour mettre chaque événement sur une ligne.'];
+const STEPS=[
+{dir:'~',title:'Trouver l’outil',mission:'evtx_dump est installé dans ~/.cargo/bin. Ajoutez ce dossier au début de la variable PATH.',
+ hints:['La commande qui définit une variable d’environnement est export.','La forme est PATH="nouveau_dossier:$PATH". Utilisez $HOME pour votre dossier personnel.','<code>export PATH="$HOME/.cargo/bin:$PATH"</code>'],
+ check:t=>t[0]!=='export'?'Commencez par export.':t.length===2&&/^PATH=(\$HOME|\$\{HOME\}|~|\/home\/[^/]+)\/\.cargo\/bin:(\$PATH|\$\{PATH\})$/.test(t[1])?null:'Attendu : PATH=, le dossier .cargo/bin, deux-points, puis l’ancien $PATH. Pas d’espace autour du =.',
+ out:'',note:'Aucune sortie : sous Linux, c’est le signe que tout s’est bien passé.'},
+{dir:'~',title:'Créer le dossier d’enquête',mission:'Créez le dossier enquete dans votre dossier personnel, puis entrez dedans, en une seule ligne.',
+ hints:['Il faut deux commandes : une pour créer, une pour se déplacer.','mkdir crée, cd déplace. && enchaîne la seconde si la première réussit.','<code>mkdir ~/enquete &amp;&amp; cd ~/enquete</code>'],
+ check:t=>{let i=0;if(t[i++]!=='mkdir')return 'Commencez par créer le dossier avec mkdir.';if(t[i]==='-p')i++;if(!inHome(t[i++]||'','enquete/?'))return 'Le dossier à créer est ~/enquete.';if(t[i++]!=='&&')return 'Enchaînez avec && (entouré d’espaces).';return t[i]==='cd'&&inHome(t[i+1]||'','enquete/?')&&t.length===i+2?null:'Après &&, entrez dans le dossier avec cd.'},
+ out:'',note:'Vous êtes maintenant dans ~/enquete.'},
+{dir:'~/enquete',title:'Copier la preuve',mission:'Copiez '+F+' depuis votre dossier Downloads vers le dossier actuel.',
+ hints:['Copier se dit copy en anglais.','cp prend la source puis la destination. Le dossier actuel s’écrit avec un seul caractère.','<code>cp ~/Downloads/'+F+' .</code>'],
+ check:t=>t[0]!=='cp'?(t[0]==='mv'?'mv déplacerait la preuve. Il faut garder l’original : utilisez une copie.':'La commande de copie est cp.'):t.length!==3?'cp attend deux arguments : la source et la destination.':!inHome(t[1],'Downloads/'+F.replace('.','\\.'))?'Vérifiez le chemin source : dossier Downloads et nom exact du fichier.':t[2]==='.'||t[2]==='./'?null:'La destination est le dossier actuel.',
+ out:'',note:'Toute l’analyse se fait sur la copie. L’original reste intact.'},
+{dir:'~/enquete',title:'Calculer l’empreinte',mission:'Calculez l’empreinte SHA-256 de la copie.',
+ hints:['Le nom de la commande contient le nom de l’algorithme.','La commande se termine par sum.','<code>sha256sum '+F+'</code>'],
+ check:t=>t[0]!=='sha256sum'?'Utilisez l’outil de somme SHA-256.':t.length===2&&(t[1]===F||t[1]==='./'+F||t[1]==='*.evtx')?null:'Donnez le nom exact du fichier copié.',
+ out:'3ff3fcdb55c08ec0eaa39b25c1e02a205314f367bcedc662586bd063185ca41d  '+F,note:'Notez cette empreinte : elle prouve que le fichier n’a pas été modifié.'},
+{dir:'~/enquete',title:'Convertir en JSON',mission:'Avec evtx_dump, convertissez le journal au format jsonl et écrivez le résultat dans events.jsonl.',
+ hints:['Deux options : une pour le format de sortie, une pour le fichier de sortie.','-o choisit le format, -f nomme le fichier produit. Le journal à lire vient en dernier.','<code>evtx_dump -o jsonl -f events.jsonl '+F+'</code>'],
+ check:t=>{if(t[0]!=='evtx_dump')return 'L’outil s’appelle evtx_dump.';let o,f,inp=[];for(let i=1;i<t.length;i++){if(t[i]==='-o')o=t[++i];else if(t[i]==='-f')f=t[++i];else inp.push(t[i])}if(o!=='jsonl')return 'Choisissez le format jsonl avec -o.';if(f!=='events.jsonl')return 'Indiquez le fichier de sortie events.jsonl avec -f.';return inp.length===1&&(inp[0]===F||inp[0]==='./'+F)?null:'Terminez par le nom du journal .evtx à convertir.'},
+ out:'',note:'Le fichier events.jsonl contient un événement par ligne.'},
+{dir:'~/enquete',title:'Vue d’ensemble',mission:'Avec jq, affichez pour chaque événement : la date complète puis l’EventID, séparés par " | ".',
+ hints:['Partez de .Event.System. Mettez les deux champs dans un tableau [ , ].','La date est dans .TimeCreated["#attributes"].SystemTime. Assemblez avec join.','<code>jq -r \'.Event.System | [.TimeCreated["#attributes"].SystemTime, .EventID] | join(" | ")\' events.jsonl</code>'],
+ check:t=>jq(t,'.Event.System|['+TIME+',.EventID]|join(" | ")',[['.Event.System','Partez de .Event.System.'],[TIME,'La date se lit avec '+TIME+'.'],['.EventID','Ajoutez le champ .EventID.'],JOIN]),
+ out:['36.0363760Z | 4624','49.5831024Z | 4624','49.6142938Z | 4624','49.6142938Z | 4624','49.6458894Z | 4688','49.6767481Z | 4688','49.6924018Z | 4624'].map(x=>'2019-03-18T22:15:'+x).join('\n')+'\n2019-03-18T22:16:19.9899444Z | 4624',note:'Huit événements : six connexions (4624) et deux créations de processus (4688).'},
+{dir:'~/enquete',title:'Les connexions (4624)',mission:'Gardez les événements 4624. Affichez dans l’ordre : l’heure seule (caractères 11 à 23 de la date), TargetUserName, AuthenticationPackageName, WorkstationName, IpAddress, IpPort, séparés par " | ".',
+ hints:['Filtrez avec select(.System.EventID==4624) après .Event. Les champs sont dans .EventData.','L’heure s’obtient avec .System.TimeCreated["#attributes"].SystemTime[11:23].','<code>jq -r \'.Event | select(.System.EventID==4624) | [.System.TimeCreated["#attributes"].SystemTime[11:23], .EventData.TargetUserName, .EventData.AuthenticationPackageName, .EventData.WorkstationName, .EventData.IpAddress, .EventData.IpPort] | join(" | ")\' events.jsonl</code>'],
+ check:t=>jq(t,'.Event|select(.System.EventID==4624)|[.System'+TIME+'[11:23],.EventData.TargetUserName,.EventData.AuthenticationPackageName,.EventData.WorkstationName,.EventData.IpAddress,.EventData.IpPort]|join(" | ")',[['select(.System.EventID==4624)','Filtrez avec select(.System.EventID==4624). La comparaison s’écrit ==.'],['[11:23]','Découpez l’heure avec [11:23].'],['.EventData.TargetUserName','Le compte est .EventData.TargetUserName.'],['.EventData.AuthenticationPackageName','Ajoutez .EventData.AuthenticationPackageName.'],['.EventData.WorkstationName','Ajoutez .EventData.WorkstationName.'],['.EventData.IpAddress','Ajoutez .EventData.IpAddress.'],['.EventData.IpPort','Ajoutez .EventData.IpPort.'],JOIN]),
+ out:`22:15:36.036 | WIN-77LTAPHIQ1R$ | Kerberos |  | fe80::79bf:8ee2:433c:2567 | 55585
+22:15:49.583 | Administrator | Kerberos |  | 10.0.2.17 | 49244
+22:15:49.614 | Administrator | Kerberos |  | 10.0.2.17 | 49249
+22:15:49.614 | Administrator | NTLM | PC01 | 10.0.2.17 | 49249
+22:15:49.692 | user01 | Kerberos |  | 10.0.2.17 | 49249
+22:16:19.989 | WIN-77LTAPHIQ1R$ | Kerberos |  | ::1 | 55589`,note:'Question : quelle adresse distante revient, et avec quels comptes ?'},
+{dir:'~/enquete',title:'Les processus (4688)',mission:'Gardez les événements 4688. Affichez dans l’ordre, depuis .EventData : NewProcessName, NewProcessId, ProcessId, SubjectUserSid, séparés par " | ".',
+ hints:['Même principe qu’à l’étape précédente, avec un autre EventID.','Après select, passez dans .EventData : les champs s’écrivent ensuite .NewProcessName, etc.','<code>jq -r \'.Event | select(.System.EventID==4688) | .EventData | [.NewProcessName, .NewProcessId, .ProcessId, .SubjectUserSid] | join(" | ")\' events.jsonl</code>'],
+ check:t=>jq(t,'.Event|select(.System.EventID==4688)|.EventData|[.NewProcessName,.NewProcessId,.ProcessId,.SubjectUserSid]|join(" | ")',[['select(.System.EventID==4688)','Filtrez avec select(.System.EventID==4688).'],['|.EventData|','Après select, passez dans .EventData.'],['.NewProcessName','Ajoutez .NewProcessName.'],['.NewProcessId','Ajoutez .NewProcessId.'],['.ProcessId','Ajoutez .ProcessId, le PID du parent.'],['.SubjectUserSid','Ajoutez .SubjectUserSid.'],JOIN]),
+ out:'C:\\Windows\\System32\\wbem\\WmiPrvSE.exe | 0xae8 | 0x248 | S-1-5-18\nC:\\Windows\\System32\\calc.exe | 0x424 | 0xae8 | S-1-5-20',note:'Comparez le troisième champ de calc.exe au deuxième champ de WmiPrvSE.exe. Qui est le parent ?'}
+];
+let st={cur:0,done:{},hint:{},text:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('labo')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem('labo',JSON.stringify(st))}catch(e){}};
+function render(msg,cls){
+  const i=st.cur,s=STEPS[i],ok=!!st.done[i],n=Object.keys(st.done).length;
+  $('nav').replaceChildren(...STEPS.map((x,k)=>{const b=document.createElement('button');b.type='button';b.textContent=k+1;b.title=x.title;if(st.done[k])b.className='done';if(k===i)b.setAttribute('aria-current','step');b.onclick=()=>go(k);return b}));
+  $('title').textContent=(i+1)+'. '+s.title;$('mission').textContent=s.mission;
+  const h=st.hint[i]||0;
+  $('hints').innerHTML=s.hints.slice(0,h).map(x=>'<li>'+x+'</li>').join('');
+  $('hintBtn').disabled=h>=3;$('hintBtn').textContent=h===0?'Voir un indice':h===1?'Autre indice':h===2?'Voir la solution':'Tous les indices affichés';
+  $('prompt').textContent='etudiant@arch:'+s.dir+'$';
+  $('cmd').value=st.text[i]||'';
+  $('out').textContent=ok?s.out:'';$('out').hidden=!ok||!s.out;
+  $('msg').textContent=msg||(ok?'Étape réussie.':'');$('msg').className=cls||(ok?'ok':'');
+  $('note').textContent=ok?s.note+(n===STEPS.length?' Vous avez terminé les '+n+' étapes. Rédigez maintenant votre conclusion : qui, d’où, quoi et comment ?':''):'';
+  $('prev').disabled=i===0;$('next').disabled=i===STEPS.length-1||!ok;
+}
+function go(k){st.cur=k;save();render()}
+function run(){
+  const i=st.cur,v=$('cmd').value;st.text[i]=v;
+  if(!v.trim())return render('Tapez d’abord une commande.','err');
+  const t=tokens(v),err=t===null?'Une apostrophe ou un guillemet n’est pas fermé.':STEPS[i].check(t);
+  const other=err&&t?STEPS.findIndex(x=>x.check(t)===null):-1;
+  if(err){delete st.done[i];save();render(other>=0?'Cette commande est correcte, mais pour l’étape '+(other+1)+'. Cliquez sur le bouton '+(other+1)+'.':err,'err')}else{st.done[i]=1;save();render('Commande correcte.','ok')}
+}
+$('cmd').addEventListener('input',e=>{st.text[st.cur]=e.target.value;save()});
+$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){const v=e.target.value;if(tokens(v)!==null&&!/[\\|]\s*$/.test(v)){e.preventDefault();run()}}});
+$('run').onclick=run;
+$('hintBtn').onclick=()=>{st.hint[st.cur]=(st.hint[st.cur]||0)+1;save();render($('msg').textContent,$('msg').className)};
+$('prev').onclick=()=>go(st.cur-1);$('next').onclick=()=>go(st.cur+1);
+$('reset').onclick=()=>{st={cur:0,done:{},hint:{},text:{}};save();render()};
+render();
+</script>
+
+</body></html>

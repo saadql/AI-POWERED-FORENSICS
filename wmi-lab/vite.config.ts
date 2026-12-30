@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/AI-POWERED-FORENSICS/',
+  base: '/AI-POWERED-FORENSICS/01-simulation-attaque/',
 })
